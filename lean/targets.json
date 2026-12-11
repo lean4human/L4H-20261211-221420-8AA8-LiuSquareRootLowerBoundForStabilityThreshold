@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-221420-8AA8-LiuSquareRootLowerBoundForStabilityThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each network size $n$, let $q^*(n)$ be the supremum of the inhibition ratios $q>1$ realized by nondegenerate, non-clique combinatorial threshold-linear networks on exactly $n$ vertices that have a linearly stable full-support fixed point. Set $q^*(n)=1$ if no such ratio exists. The conditions for realizing a ratio are given below.\n\nIs $q^*(n)=\\Omega(\\sqrt n)$? That is, do there exist a real constant $c>0$ and a natural number $n_0$ such that\n$$\nq^*(n)\\ge c\\sqrt n \\qquad \\text{for every integer }n\\ge n_0?\n$$",
+          "title": "Liu’s square-root lower-bound question for the CTLN stability threshold",
+          "value": "A positive answer would give a square-root lower bound on the inhibition threshold for non-clique stable full-support fixed points at every sufficiently large network size."
+        },
+        "zh": {
+          "statement": "对于每个网络规模 $n$，考虑所有能由恰有 $n$ 个顶点的非退化、非团组合阈值线性网络实现的抑制比 $q>1$，其中网络须在该比值下具有线性稳定的全支撑不动点。令 $q^*(n)$ 为这些比值的上确界。若不存在这样的比值，则规定 $q^*(n)=1$。\n\n是否有 $q^*(n)=\\Omega(\\sqrt n)$？也就是说，是否存在实常数 $c>0$ 和自然数 $n_0$，使每个满足 $n\\ge n_0$ 的整数 $n$ 都满足\n$$\nq^*(n)\\ge c\\sqrt n?\n$$",
+          "title": "Weida Liu 关于组合阈值线性网络稳定性阈值的平方根下界问题",
+          "value": "若答案为肯定，则对于每个充分大的网络规模，容许非团网络具有线性稳定全支撑不动点的抑制比阈值至少按平方根速度增长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Weida Liu"
+        ],
+        "locator": "Section Five, page eleven, opening paragraph, final sentence, the square-root lower-bound question. The threshold is defined in Section One, page two, immediately before Theorem One dot One. The witness conditions are specified in Section Two, page three, around Equation Three.",
+        "path": "README.md",
+        "prior_credit": "Weida Liu posed the square-root lower-bound question and proved qualitative divergence in Theorem One dot One. The paper credits J. Geneson with the linear upper bound.",
+        "revision": "9b7c59e36a195fb153ab4ff6c2cb764342889174",
+        "sha256": "88dbf2d7ba6e1573215b90db6019083cbc209977aed7f4a6187fba1f6f5b1f38"
+      },
+      "state": "preparing",
+      "target_digest": "964f592d15947659fc81ffc4da9dc98c75e53a272546dc767f67dffa1019b16b"
+    }
+  }
 }
