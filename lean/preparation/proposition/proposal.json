@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each network size $n$, let $q^*(n)$ be the supremum of the inhibition ratios $q>1$ realized by nondegenerate, non-clique combinatorial threshold-linear networks on exactly $n$ vertices that have a linearly stable full-support fixed point. Set $q^*(n)=1$ if no such ratio exists.",
+      "id": "threshold",
+      "lean_fragment": "  let threshold (n : ℕ) : ℝ :=\n    let ratios : Set ℝ := {q | hasWitness n q}\n    @ite ℝ ratios.Nonempty (Classical.propDecidable ratios.Nonempty) (sSup ratios) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use a loopless directed graph on $n$ vertices. Its non-edge matrix $N$ has zero diagonal. For distinct vertices $i,j$, the entry $N_{ij}$ is one if the arc from $j$ to $i$ is missing and zero otherwise. Require at least one missing arc.",
+      "id": "nonedge-graph",
+      "lean_fragment": "      ∃ N : Matrix (Fin n) (Fin n) ℝ,\n        (∀ i j, N i j = 0 ∨ N i j = 1) ∧\n        (∀ i, N i i = 0) ∧\n        (∃ i j, i ≠ j ∧ N i j = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The legal parameters satisfy $\\varepsilon>0$, $\\delta>0$, and $\\varepsilon<\\delta/(1+\\delta)$. The realized ratio is exactly $q=\\delta(1-\\varepsilon)/\\varepsilon$.",
+      "id": "legal-parameters",
+      "lean_fragment": "          0 < ε ∧ ε < 1 ∧ 0 < δ ∧ ε < δ / (1 + δ) ∧\n          δ * (1 - ε) / ε = q ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With the uniform input scaled to one, put\n$$\nA=I-W=\\varepsilon I+(1-\\varepsilon)J+(\\delta+\\varepsilon)N,\n$$\nwhere $I$ is the identity and $J$ is the all-ones matrix.",
+      "id": "witness-matrix",
+      "lean_fragment": "          let A : Matrix (Fin n) (Fin n) ℝ :=\n            ε • (1 : Matrix (Fin n) (Fin n) ℝ) +\n              Matrix.of (fun _ _ => 1 - ε) + (δ + ε) • N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A linearly stable full-support fixed point requires a real vector $x$ with every coordinate strictly positive, $Ax=\\mathbf{1}$, and strictly positive real parts for every complex eigenvalue of $A$.",
+      "id": "full-support",
+      "lean_fragment": "          (∃ x : Fin n → ℝ, (∀ i, 0 < x i) ∧ A *ᵥ x = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A linearly stable full-support fixed point requires a real vector $x$ with every coordinate strictly positive, $Ax=\\mathbf{1}$, and strictly positive real parts for every complex eigenvalue of $A$.",
+      "id": "positive-stability",
+      "lean_fragment": "          (∀ z : ℂ, z.re ≤ 0 →\n            (z • (1 : Matrix (Fin n) (Fin n) ℂ) - A.map Complex.ofReal).det ≠ 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For global nondegeneracy, require $\\det A_{\\rho,\\rho}\\ne0$ for every nonempty vertex set $\\rho$. For each such $\\rho$ and each column of $A_{\\rho,\\rho}$, also require a nonzero determinant after replacing that column by the all-ones vector.",
+      "id": "global-nondegeneracy",
+      "lean_fragment": "          (∀ s : Finset (Fin n), s.Nonempty →\n            let B : Matrix ↥s ↥s ℝ :=\n              A.submatrix (fun i : ↥s => i.val) (fun j : ↥s => j.val)\n            B.det ≠ 0 ∧ ∀ j : ↥s, (B.updateCol j (fun _ => 1)).det ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $q^*(n)=\\Omega(\\sqrt n)$? That is, do there exist a real constant $c>0$ and a natural number $n_0$ such that\n$$\nq^*(n)\\ge c\\sqrt n \\qquad \\text{for every integer }n\\ge n_0?\n$$",
+      "id": "eventual-square-root-lower-bound",
+      "lean_fragment": "  ∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →\n    c * Real.sqrt (n : ℝ) ≤ threshold n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9b7c59e36a195fb153ab4ff6c2cb764342889174",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the eventual square-root lower bound for the supremum of ratios attainable at each exact network size, with the legal parameter, stability and global nondegeneracy conditions from the paper.",
+      "credit": "Weida Liu posed the square-root lower-bound question and proved qualitative divergence. Liu credits J. Geneson with a linear upper bound. Trureturing’s fixed exact-size result supplies a logarithmic lower bound for another subquestion in the same paragraph.",
+      "motivation": "Liu shows that the supremum of inhibition ratios admitting non-clique stable full-support fixed points tends to infinity with network size. The discussion asks whether the threshold is bounded below by a positive constant times the square root of the size.",
+      "statement": "For each network size $n$, let $q^*(n)$ be the supremum of the inhibition ratios $q>1$ realized by nondegenerate, non-clique combinatorial threshold-linear networks on exactly $n$ vertices that have a linearly stable full-support fixed point. Set $q^*(n)=1$ if no such ratio exists. The conditions for realizing a ratio are given below.\n\nIs $q^*(n)=\\Omega(\\sqrt n)$? That is, do there exist a real constant $c>0$ and a natural number $n_0$ such that\n$$\nq^*(n)\\ge c\\sqrt n \\qquad \\text{for every integer }n\\ge n_0?\n$$",
+      "title": "Liu’s square-root lower-bound question for the CTLN stability threshold"
+    },
+    "zh": {
+      "contribution": "本题形式化原文的平方根下界子问，按恰有指定顶点数的网络取可实现抑制比的上确界，并保留参数合法性、全支撑、线性稳定性和全网络非退化条件。",
+      "credit": "Weida Liu 提出平方根下界子问并证明阈值趋于无穷。论文将线性上界归于 J. Geneson。Trureturing 的固定声明给出原文同段另一个子问的恰规模对数下界。",
+      "motivation": "Weida Liu的论文证明，容许非团网络具有线性稳定全支撑不动点的抑制比阈值随网络规模趋于无穷，并进一步询问该阈值能否在每个充分大的规模上达到一个正实常数乘以规模平方根的下界。",
+      "statement": "对于每个网络规模 $n$，考虑所有能由恰有 $n$ 个顶点的非退化、非团组合阈值线性网络实现的抑制比 $q>1$，其中网络须在该比值下具有线性稳定的全支撑不动点。令 $q^*(n)$ 为这些比值的上确界。若不存在这样的比值，则规定 $q^*(n)=1$。\n\n是否有 $q^*(n)=\\Omega(\\sqrt n)$？也就是说，是否存在实常数 $c>0$ 和自然数 $n_0$，使每个满足 $n\\ge n_0$ 的整数 $n$ 都满足\n$$\nq^*(n)\\ge c\\sqrt n?\n$$",
+      "title": "Weida Liu 关于组合阈值线性网络稳定性阈值的平方根下界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-221420-8AA8-LiuSquareRootLowerBoundForStabilityThreshold",
+  "review_scope": {
+    "boundary_cases": "The empty ratio set gives threshold one, including at sizes zero and one. Legal parameter and stability inequalities are strict. Every nonempty principal block is tested and the eventual lower bound includes the cutoff size.",
+    "correspondence": {
+      "conclusion": "A single positive real coefficient and natural cutoff make the threshold at least that coefficient times the square root of the size at every natural size above or equal to the cutoff.",
+      "correspondence": "The Lean target defines the ratio set with all witness conditions, takes its real supremum with the source convention for the empty set, and states the eventual inequality in the same direction as the question.",
+      "definitions": "Section one on page two defines the exact-size threshold and its empty-set value. Section two on page three defines the non-edge matrix and the full set of witness conditions.",
+      "hypotheses": "The witness uses a loopless directed non-clique graph, legal real parameters at the exact ratio, a positive full-support fixed point, spectral stability and global nondegeneracy.",
+      "reviewer": "site-review-2GD6gfY52XH6QQ-QBStQEErGd2NdG9qhcumZ0o6M8qk",
+      "scope": "The target is the square-root lower-bound subquestion expressly listed by Liu. The logarithmic lower bound and the linear growth question occupy distinct positions in the same sentence.",
+      "source_statement": "The final sentence of the opening paragraph in section five on page eleven explicitly asks about a square-root lower bound for Liu’s stability threshold."
+    },
+    "dependencies": "The Lean source imports Mathlib. Identifying the threshold with the source supremum on the asymptotic range uses the finite upper bound cited by Liu, and the question’s growth rate is grounded in section five.",
+    "domains": "Network sizes are natural numbers and vertices form the finite type of that size. Parameters and fixed point coordinates are real, while the spectrum test quantifies over complex numbers.",
+    "nonvacuity": "The missing arc and strict positivity requirements enforce genuine network witnesses. Liu’s theorem supplies witnesses at all sufficiently large sizes for each fixed legal ratio. The same positive coefficient must work at every sufficiently large size.",
+    "preparer": "site-publication-9b7c59e36a195fb153ab4ff6c2cb764342889174",
+    "reviewer": "site-review-2GD6gfY52XH6QQ-QBStQEErGd2NdG9qhcumZ0o6M8qk",
+    "source_sha256": "88dbf2d7ba6e1573215b90db6019083cbc209977aed7f4a6187fba1f6f5b1f38",
+    "target_digest": "964f592d15947659fc81ffc4da9dc98c75e53a272546dc767f67dffa1019b16b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Weida Liu"
+    ],
+    "locator": "Section Five, page eleven, opening paragraph, final sentence, the square-root lower-bound question. The threshold is defined in Section One, page two, immediately before Theorem One dot One. The witness conditions are specified in Section Two, page three, around Equation Three.",
+    "path": "README.md",
+    "prior_credit": "Weida Liu posed the square-root lower-bound question and proved qualitative divergence in Theorem One dot One. The paper credits J. Geneson with the linear upper bound.",
+    "revision": "9b7c59e36a195fb153ab4ff6c2cb764342889174",
+    "sha256": "88dbf2d7ba6e1573215b90db6019083cbc209977aed7f4a6187fba1f6f5b1f38"
+  },
+  "source_digest": "88dbf2d7ba6e1573215b90db6019083cbc209977aed7f4a6187fba1f6f5b1f38",
+  "sources": {
+    "README.md": {
+      "sha256": "88dbf2d7ba6e1573215b90db6019083cbc209977aed7f4a6187fba1f6f5b1f38"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix\n\ndef wishpool_target_prop : Prop :=\n  let hasWitness (n : ℕ) (q : ℝ) : Prop :=\n    1 < q ∧\n      ∃ N : Matrix (Fin n) (Fin n) ℝ,\n        (∀ i j, N i j = 0 ∨ N i j = 1) ∧\n        (∀ i, N i i = 0) ∧\n        (∃ i j, i ≠ j ∧ N i j = 1) ∧\n        ∃ ε δ : ℝ,\n          0 < ε ∧ ε < 1 ∧ 0 < δ ∧ ε < δ / (1 + δ) ∧\n          δ * (1 - ε) / ε = q ∧\n          let A : Matrix (Fin n) (Fin n) ℝ :=\n            ε • (1 : Matrix (Fin n) (Fin n) ℝ) +\n              Matrix.of (fun _ _ => 1 - ε) + (δ + ε) • N\n          (∃ x : Fin n → ℝ, (∀ i, 0 < x i) ∧ A *ᵥ x = 1) ∧\n          (∀ z : ℂ, z.re ≤ 0 →\n            (z • (1 : Matrix (Fin n) (Fin n) ℂ) - A.map Complex.ofReal).det ≠ 0) ∧\n          (∀ s : Finset (Fin n), s.Nonempty →\n            let B : Matrix ↥s ↥s ℝ :=\n              A.submatrix (fun i : ↥s => i.val) (fun j : ↥s => j.val)\n            B.det ≠ 0 ∧ ∀ j : ↥s, (B.updateCol j (fun _ => 1)).det ≠ 0)\n  let threshold (n : ℕ) : ℝ :=\n    let ratios : Set ℝ := {q | hasWitness n q}\n    @ite ℝ ratios.Nonempty (Classical.propDecidable ratios.Nonempty) (sSup ratios) 1\n  ∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →\n    c * Real.sqrt (n : ℝ) ≤ threshold n\n",
+    "state": "preparing",
+    "target_digest": "964f592d15947659fc81ffc4da9dc98c75e53a272546dc767f67dffa1019b16b"
+  },
+  "target_id": "proposition"
+}
