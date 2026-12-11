@@ -24,6 +24,30 @@
           "value": "若答案为肯定，则对于每个充分大的网络规模，容许非团网络具有线性稳定全支撑不动点的抑制比阈值至少按平方根速度增长。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty ratio set gives threshold one, including at sizes zero and one. Legal parameter and stability inequalities are strict. Every nonempty principal block is tested and the eventual lower bound includes the cutoff size.",
+        "correspondence": {
+          "conclusion": "A single positive real coefficient and natural cutoff make the threshold at least that coefficient times the square root of the size at every natural size above or equal to the cutoff.",
+          "correspondence": "The Lean target defines the ratio set with all witness conditions, takes its real supremum with the source convention for the empty set, and states the eventual inequality in the same direction as the question.",
+          "definitions": "Section one on page two defines the exact-size threshold and its empty-set value. Section two on page three defines the non-edge matrix and the full set of witness conditions.",
+          "hypotheses": "The witness uses a loopless directed non-clique graph, legal real parameters at the exact ratio, a positive full-support fixed point, spectral stability and global nondegeneracy.",
+          "reviewer": "site-review-2GD6gfY52XH6QQ-QBStQEErGd2NdG9qhcumZ0o6M8qk",
+          "scope": "The target is the square-root lower-bound subquestion expressly listed by Liu. The logarithmic lower bound and the linear growth question occupy distinct positions in the same sentence.",
+          "source_statement": "The final sentence of the opening paragraph in section five on page eleven explicitly asks about a square-root lower bound for Liu’s stability threshold."
+        },
+        "dependencies": "The Lean source imports Mathlib. Identifying the threshold with the source supremum on the asymptotic range uses the finite upper bound cited by Liu, and the question’s growth rate is grounded in section five.",
+        "domains": "Network sizes are natural numbers and vertices form the finite type of that size. Parameters and fixed point coordinates are real, while the spectrum test quantifies over complex numbers.",
+        "evidence": {
+          "audit_sha256": "23c1d08c4db76eb3d25741859f6d27f45445d57e616ae58446903188244b87de",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b51e427b693a63ce300870ea6a150c7c1dcf487fbdc8a7c462933e38d407f491"
+        },
+        "nonvacuity": "The missing arc and strict positivity requirements enforce genuine network witnesses. Liu’s theorem supplies witnesses at all sufficiently large sizes for each fixed legal ratio. The same positive coefficient must work at every sufficiently large size.",
+        "preparer": "site-publication-9b7c59e36a195fb153ab4ff6c2cb764342889174",
+        "reviewer": "site-review-2GD6gfY52XH6QQ-QBStQEErGd2NdG9qhcumZ0o6M8qk",
+        "source_sha256": "88dbf2d7ba6e1573215b90db6019083cbc209977aed7f4a6187fba1f6f5b1f38",
+        "target_digest": "964f592d15947659fc81ffc4da9dc98c75e53a272546dc767f67dffa1019b16b"
+      },
       "source": {
         "authors": [
           "Weida Liu"
@@ -34,7 +58,7 @@
         "revision": "9b7c59e36a195fb153ab4ff6c2cb764342889174",
         "sha256": "88dbf2d7ba6e1573215b90db6019083cbc209977aed7f4a6187fba1f6f5b1f38"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "964f592d15947659fc81ffc4da9dc98c75e53a272546dc767f67dffa1019b16b"
     }
   }
