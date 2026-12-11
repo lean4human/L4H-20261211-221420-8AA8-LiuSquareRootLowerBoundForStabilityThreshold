@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Sizes zero and one have no distinct vertices forming a missing arc, so their ratio sets are empty and their threshold is one.",
+      "clause": "threshold",
+      "conclusion": "The conditional returns the real supremum without requiring that an admissible network realize the supremum.",
+      "definitions": "The threshold is the real supremum of the admissible realized ratios for a nonempty set and has value one for an empty set.",
+      "dependencies": "The supremum uses the real order and the set defined by the witness predicate. The cited linear upper bound ensures boundedness in the asymptotic range.",
+      "hypotheses": "Membership requires a legal ratio greater than one and every graph, fixed point, stability and nondegeneracy condition of the witness.",
+      "nonvacuity": "Geneson’s bound gives a finite upper bound on admissible ratios at each sufficiently large size. Liu’s theorem yields nonempty sets eventually.",
+      "quantifiers": "For each natural network size, the set ranges over all real ratios realized by witnesses of exactly that size.",
+      "scope_and_credit": "The definition, including the empty-set convention, appears immediately before Liu’s main theorem on page two. Liu credits the upper bound to J. Geneson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The existential distinct pair rules out empty and singleton vertex sets as well as the all-zero matrix of a full bidirected clique.",
+      "clause": "nonedge-graph",
+      "conclusion": "An off-diagonal entry equal to one ensures that the graph is non-clique in the sense of section two.",
+      "definitions": "The real matrix encodes a directed graph on the finite vertex type. For distinct vertices, zero encodes the arc from column to row and one encodes its absence.",
+      "dependencies": "The same matrix is used to build the witness matrix for the fixed point and all stability and determinant conditions.",
+      "hypotheses": "Entries take the values zero and one, and diagonal entries are zero by the loopless graph convention for the non-edge matrix.",
+      "nonvacuity": "A binary zero-diagonal matrix with a missing arc represents a loopless digraph, with either direction of an arc independently allowed.",
+      "quantifiers": "At each size and ratio, one matrix is chosen. Every entry and diagonal entry is constrained, and some distinct ordered pair gives a missing arc.",
+      "scope_and_credit": "The non-edge matrix convention appears on page three in section two, immediately before equation three, and agrees with the weight convention on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominators are strictly positive and the endpoint of the legal range is excluded. The epsilon bound introduces no further restriction.",
+      "clause": "legal-parameters",
+      "conclusion": "The equality fixes the achieved ratio exactly, so the set underlying the supremum is indexed by the ratios actually realized.",
+      "definitions": "The inhibition ratio equals delta times one minus epsilon divided by epsilon. The leading witness conjunct restricts this ratio to values greater than one.",
+      "dependencies": "The parameters determine both the real witness matrix and the ratio used in the outer set. The ratio check shares the same parameters as the matrix.",
+      "hypotheses": "Both parameters are positive and epsilon is strictly below delta divided by one plus delta. That fraction is less than one, giving the explicit epsilon bound in Lean.",
+      "nonvacuity": "Given a ratio greater than one, any epsilon strictly between zero and one yields legal parameters with delta equal to the ratio times epsilon divided by one minus epsilon.",
+      "quantifiers": "For the given real ratio and chosen network, the witness chooses one pair of real parameters and uses it in all subsequent conditions.",
+      "scope_and_credit": "Liu states legality and the inhibition ratio on page two after equation one. This clause records the exact-ratio condition used in the threshold definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal entries use the identity term and zero diagonal of the non-edge matrix. The off-diagonal entries use the binary arc convention.",
+      "clause": "witness-matrix",
+      "conclusion": "The diagonal of the matrix is one. Its off-diagonal entries are one minus epsilon on arcs and one plus delta on missing arcs, which yields identity minus the weight matrix.",
+      "definitions": "The terms are epsilon times the identity, a constant matrix with entry one minus epsilon, and the non-edge matrix multiplied by delta plus epsilon.",
+      "dependencies": "This construction depends on the chosen graph and legal parameters. The fixed point, characteristic determinant and principal blocks use this same matrix.",
+      "hypotheses": "The graph has zero diagonal in the non-edge matrix and the uniform external drive is positive. The drive is normalized to one as in the paper.",
+      "nonvacuity": "Positive rescaling of the state identifies the full-support witnesses for any positive uniform drive with those for the normalized drive.",
+      "quantifiers": "For each graph and legal parameter pair, the displayed expression fixes every entry of a real square matrix of the same size.",
+      "scope_and_credit": "This is Liu’s equation three on page three, with the drive normalization in the opening sentence of section two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coordinate would put the vector outside full support. The missing arc requirement excludes empty vertex sets.",
+      "clause": "full-support",
+      "conclusion": "The equation and strict positivity give the fixed point condition for the active linear system on the entire network.",
+      "definitions": "Full support means strict positivity of every coordinate. The matrix-vector product equals the constant vector with every entry one.",
+      "dependencies": "The fixed point condition uses the matrix already built from the exact ratio witness. The following determinant condition supplies linear stability.",
+      "hypotheses": "The same matrix from equation three appears here. The normalization fixes the single uniform drive at one across all vertices.",
+      "nonvacuity": "The strict coordinate constraints together with the all-ones right-hand side require a genuine fixed point witness.",
+      "quantifiers": "For the chosen network, there exists one real vector whose coordinates are positive for every vertex of the network.",
+      "scope_and_credit": "The first paragraph of Liu’s section two states the full-support equation and stability criterion after equation three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonpositive condition includes the imaginary axis, so eigenvalues with real part zero are excluded along with ones of negative real part.",
+      "clause": "positive-stability",
+      "conclusion": "Excluding all characteristic roots in the closed left half-plane gives a strictly positive real part for every eigenvalue of the witness matrix.",
+      "definitions": "The determinant of the complex scalar identity minus the complexified real matrix vanishes precisely at its eigenvalues.",
+      "dependencies": "The characteristic determinant uses the same square matrix as the fixed point equation, with the entries mapped canonically into the complex numbers.",
+      "hypotheses": "For this full-support witness the linearization is the weight matrix minus the identity, so stability corresponds to positive real parts for the eigenvalues of the opposite matrix.",
+      "nonvacuity": "The real witness matrix is complexified before testing its spectrum, so the condition covers nonreal eigenvalues as well as real ones.",
+      "quantifiers": "The determinant must be nonzero at every complex number with real part less than or equal to zero.",
+      "scope_and_credit": "This is the positive-stability criterion Liu gives after equation three on page three for linearly stable full-support fixed points.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty block is outside the source condition. Singleton blocks, proper nonempty subsets and the entire vertex set are included.",
+      "clause": "global-nondegeneracy",
+      "conclusion": "These determinant conditions give global nondegeneracy for the exact graph and parameter pair that realize the ratio.",
+      "definitions": "The subtype of the finite subset indexes both rows and columns of a principal block. Each column replacement is applied separately to the original block.",
+      "dependencies": "All blocks are extracted from the one witness matrix. The all-ones replacement uses the same normalized input as the fixed point equation.",
+      "hypotheses": "Both the principal block and each single-column replacement with the all-ones vector have nonzero determinant at the same parameters.",
+      "nonvacuity": "A missing arc requires at least two vertices, so the universal condition covers a full block and proper nonempty blocks for any witness.",
+      "quantifiers": "Every nonempty subset of vertices is checked. Within each subset, every restricted column index has its own determinant test.",
+      "scope_and_credit": "Liu recalls both global nondegeneracy tests on page three before Lemma Two dot One, citing prior work of Morrison and collaborators and of Geneson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff size itself is included. Restricting the domain to natural sizes or requiring a strictly positive cutoff gives the same eventual property.",
+      "clause": "eventual-square-root-lower-bound",
+      "conclusion": "The threshold is at least the constant times the square root of the size. Lean places the same two terms in the opposite order with a less-than-or-equal comparison.",
+      "definitions": "The square root is the real square root of the network size cast to the reals. The threshold is the exact-size supremum defined earlier.",
+      "dependencies": "The conclusion uses the supremum of legal witness ratios. Liu’s fixed-ratio divergence theorem and the team’s logarithmic lower bound give weaker growth information.",
+      "hypotheses": "The displayed implication applies at every size at least the cutoff, with the same positive constant and the full witness conditions in the threshold.",
+      "nonvacuity": "There are arbitrarily large natural sizes above any cutoff. Strict positivity of the constant rules out the automatic zero lower bound.",
+      "quantifiers": "One positive real constant and one natural cutoff are chosen before quantification over all natural sizes at least the cutoff.",
+      "scope_and_credit": "Weida Liu explicitly posed this square-root question in the final sentence of the opening paragraph of section five on page eleven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b51e427b693a63ce300870ea6a150c7c1dcf487fbdc8a7c462933e38d407f491",
+  "repository": "lean4human/L4H-20261211-221420-8AA8-LiuSquareRootLowerBoundForStabilityThreshold",
+  "reviewer_operation": "site-review-2GD6gfY52XH6QQ-QBStQEErGd2NdG9qhcumZ0o6M8qk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses cover the exact-size ratio set and its empty-set convention from page two, every witness requirement from the legal range and equation three through global nondegeneracy on pages two and three, and the eventual square-root lower bound explicitly asked in section five. Every excerpt is a continuous substring of the frozen manuscript and every Lean fragment is a continuous substring of the frozen target.",
+  "source_digest": "88dbf2d7ba6e1573215b90db6019083cbc209977aed7f4a6187fba1f6f5b1f38",
+  "target_id": "proposition"
+}
